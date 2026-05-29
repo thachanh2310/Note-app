@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ note.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0" style="background-color: {{ note.color }}">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="badge bg-dark bg-opacity-75">{{ note.category }}</span>
+          {% if note.pinned %}<i class="bi bi-pin-angle-fill text-danger"></i>{% endif %}
+        </div>
+        <h2 class="fw-bold">{{ note.title }}</h2>
+        <p class="text-muted small">Cập nhật: {{ note.updated_at.strftime('%d/%m/%Y %H:%M') }}</p>
+        <hr>
+        <div style="white-space: pre-wrap;">{{ note.content }}</div>
+        {% if note.attachment %}
+          <hr>
+          <a href="{{ url_for('static', filename='uploads/' ~ note.attachment) }}" target="_blank" class="btn btn-sm btn-outline-dark">
+            <i class="bi bi-paperclip"></i> Mở tệp đính kèm
+          </a>
+        {% endif %}
+        <div class="mt-4 d-flex gap-2">
+          <a href="{{ url_for('notes.edit', note_id=note.id) }}" class="btn btn-primary"><i class="bi bi-pencil"></i> Sửa</a>
+          <a href="{{ url_for('notes.list_notes') }}" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

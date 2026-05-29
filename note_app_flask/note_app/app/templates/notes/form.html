@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h3 class="mb-4 fw-bold">{{ title }}</h3>
+        <form method="POST" enctype="multipart/form-data" novalidate>
+          {{ form.hidden_tag() }}
+          <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control form-control-lg") }}
+            {% for e in form.title.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+          </div>
+          <div class="mb-3">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-control", rows="8") }}
+            {% for e in form.content.errors %}<small class="text-danger">{{ e }}</small>{% endfor %}
+          </div>
+          <div class="row g-3">
+            <div class="col-md-4">
+              {{ form.category.label(class="form-label") }}
+              {{ form.category(class="form-select") }}
+            </div>
+            <div class="col-md-4">
+              {{ form.color.label(class="form-label") }}
+              {{ form.color(class="form-select") }}
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+              <div class="form-check">
+                {{ form.pinned(class="form-check-input") }}
+                {{ form.pinned.label(class="form-check-label") }}
+              </div>
+            </div>
+          </div>
+          <div class="mb-3 mt-3">
+            {{ form.attachment.label(class="form-label") }}
+            {{ form.attachment(class="form-control") }}
+            {% if note and note.attachment %}
+              <small class="text-muted">Tệp hiện tại:
+                <a href="{{ url_for('static', filename='uploads/' ~ note.attachment) }}" target="_blank">{{ note.attachment }}</a>
+              </small>
+            {% endif %}
+            {% for e in form.attachment.errors %}<small class="text-danger d-block">{{ e }}</small>{% endfor %}
+          </div>
+          <div class="d-flex gap-2">
+            {{ form.submit(class="btn btn-primary") }}
+            <a href="{{ url_for('notes.list_notes') }}" class="btn btn-outline-secondary">Huỷ</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
